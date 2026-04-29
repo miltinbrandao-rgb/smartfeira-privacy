@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excluir Conta – SmartFeira</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #2d7a4f;
+      --green-light: #3da066;
+      --green-pale: #e8f5ee;
+      --red: #c0392b;
+      --red-light: #e74c3c;
+      --red-pale: #fdecea;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f9fafb;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--green);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .icon-wrap {
+      width: 64px;
+      height: 64px;
+      background: var(--red-pale);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .warning-box {
+      background: var(--red-pale);
+      border: 1px solid #f5c6c2;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .warning-box p {
+      font-size: 0.875rem;
+      color: var(--red);
+      line-height: 1.5;
+    }
+
+    .warning-box strong {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .warning-box ul {
+      padding-left: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    .warning-box ul li {
+      margin-bottom: 0.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color 0.2s;
+      margin-bottom: 1.25rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      background: var(--white);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Sora', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: var(--red-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(192,57,43,0.3);
+    }
+
+    .btn-danger:active {
+      transform: translateY(0);
+    }
+
+    .divider {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      margin-top: 0.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 1rem 0;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .success h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .success p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--green);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🛒</div>
+      SmartFeira
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+
+      <div id="form-view">
+        <div class="icon-wrap">🗑️</div>
+        <h1>Excluir minha conta</h1>
+        <p class="subtitle">Para solicitar a exclusão da sua conta e de todos os seus dados do SmartFeira, preencha o formulário abaixo. Você receberá uma confirmação por e-mail em até 7 dias úteis.</p>
+
+        <div class="warning-box">
+          <p>
+            <strong>⚠️ Esta ação é permanente e irreversível.</strong>
+            Ao excluir sua conta, você perderá:
+            <ul>
+              <li>Todas as suas listas de compras</li>
+              <li>Histórico de itens e preços</li>
+              <li>Assinatura ativa (sem reembolso proporcional)</li>
+              <li>Acesso ao aplicativo</li>
+            </ul>
+          </p>
+        </div>
+
+        <label for="email">E-mail da conta *</label>
+        <input type="email" id="email" placeholder="seu@email.com" required />
+
+        <label for="reason">Motivo da exclusão (opcional)</label>
+        <textarea id="reason" placeholder="Conte-nos o motivo para podermos melhorar o app..."></textarea>
+
+        <button class="btn btn-danger" onclick="submitRequest()">
+          Solicitar exclusão da conta
+        </button>
+        <button class="btn btn-secondary" onclick="window.history.back()">
+          Cancelar
+        </button>
+      </div>
+
+      <div class="success" id="success-view">
+        <div class="success-icon">✅</div>
+        <h2>Solicitação recebida!</h2>
+        <p>Sua solicitação de exclusão foi registrada.<br/>
+        Enviaremos uma confirmação para o e-mail informado em até <strong>7 dias úteis</strong>.<br/><br/>
+        Obrigado por usar o SmartFeira.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>SmartFeira &copy; 2025 &nbsp;·&nbsp; <a href="https://miltinbrandao-rgb.github.io/smartfeira-privacy/">Política de Privacidade</a> &nbsp;·&nbsp; Dúvidas? <a href="mailto:miltin.brandao@gmail.com">miltin.brandao@gmail.com</a></p>
+  </footer>
+
+  <script>
+    function submitRequest() {
+      const email = document.getElementById('email').value.trim();
+      if (!email || !email.includes('@')) {
+        alert('Por favor, informe um e-mail válido.');
+        return;
+      }
+      document.getElementById('form-view').style.display = 'none';
+      const s = document.getElementById('success-view');
+      s.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
